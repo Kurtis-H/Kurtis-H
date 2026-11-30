@@ -12,8 +12,8 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 | Project | What it is | What it shows |
 |---|---|---|
-| [api-performance-lab](https://github.com/Kurtis-H/api-performance-lab) | Python / FastAPI / Postgres API: email and password sign-in, seats, holds, a shop with promo codes, cancellations, a support console, email receipts, feature flags and card checkout (a fake processor that takes test cards only), with 15 switchable problems (N+1, races, a mail outage, a flag only hidden in the UI, a sign-in that reveals who has an account) | [How I'd test a login](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/testing-login.md), every case linked to its test; k6 load, soak, spike and stress tests over all 16 endpoints with a query-count regression gate, sign-in under a brute-force attack, and card checkout while a stolen card list is tried; OpenTelemetry tracing into Jaeger; Schemathesis contract fuzzing; verifies both apps' Pact contracts; Postman; Grafana. CI proves every problem's test catches it |
-| [booking-web](https://github.com/Kurtis-H/booking-web) | React + TypeScript front end with sign-in and sign-up, card checkout, and a [clickable demo](https://kurtis-h.github.io/booking-web/) | Vitest and MSW component tests, Playwright e2e against the real API on desktop and mobile, visual regression of every screen, axe and keyboard accessibility checks, Lighthouse performance budgets, a Pact consumer contract |
+| [api-performance-lab](https://github.com/Kurtis-H/api-performance-lab) | Python / FastAPI / Postgres API: email and password sign-in, seats, holds, a shop with promo codes, cancellations, a support console, email receipts, feature flags, card checkout (a fake processor that takes test cards only) and a support chatbot whose guardrails are in code, with 15 switchable problems (N+1, races, a mail outage, a flag only hidden in the UI, a sign-in that reveals who has an account) | [How I'd test a login](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/testing-login.md), every case linked to its test; k6 load, soak, spike and stress tests over all 16 endpoints with a query-count regression gate, sign-in under a brute-force attack, and card checkout while a stolen card list is tried; OpenTelemetry tracing into Jaeger; Schemathesis contract fuzzing; verifies both apps' Pact contracts; Postman; Grafana. an eval set that attacks the chatbot through a model that obeys every instruction; CI proves every problem's test catches it |
+| [booking-web](https://github.com/Kurtis-H/booking-web) | React + TypeScript front end with sign-in and sign-up, card checkout, a help chat, and a [clickable demo](https://kurtis-h.github.io/booking-web/) | Vitest and MSW component tests, Playwright e2e against the real API on desktop and mobile, visual regression of every screen, axe and keyboard accessibility checks, Lighthouse performance budgets, a Pact consumer contract |
 | [booking-mobile](https://github.com/Kurtis-H/booking-mobile) | Flutter (Android) app with the same features, sign-in and card checkout included | Unit, widget, golden and accessibility tests; integration tests and Maestro flows on an Android emulator in CI against the real API; a Pact consumer contract |
 | [platform-probe](https://github.com/Kurtis-H/platform-probe) | Go synthetic monitor, standard library only | Concurrent checks, a purchase journey that also checks access control, Prometheus metrics, fuzzing, race detector |
 | [locator-lens](https://github.com/Kurtis-H/locator-lens) | Chrome extension (Manifest V3) | Suggests the most robust Playwright or Cypress locator; tested by loading the real extension and running every suggestion |
@@ -28,7 +28,7 @@ A small ticketing product built end to end, so each kind of testing has somethin
 |---|---|
 | [qa-reference-framework](https://github.com/Kurtis-H/qa-reference-framework) | Playwright + TypeScript framework: UI, API contracts, accessibility, security, k6 performance, and ZAP/Trivy scans in CI |
 | [bug-hunt-lab](https://github.com/Kurtis-H/bug-hunt-lab) | Practice app with 21 switchable bugs and a mutation-testing scorecard showing which bugs a test suite catches |
-| [flaky-hunter](https://github.com/Kurtis-H/flaky-hunter) | Finds flaky tests across CI runs from JUnit XML, and tells them apart from real regressions |
+| [flaky-hunter](https://github.com/Kurtis-H/flaky-hunter) | Finds flaky tests across CI runs from JUnit XML, and tells them apart from real regressions. [Released 1.0.0](https://github.com/Kurtis-H/flaky-hunter/releases/tag/v1.0.0) |
 
 ### Security testing
 
@@ -37,14 +37,14 @@ A small ticketing product built end to end, so each kind of testing has somethin
 | [supply-chain-lab](https://github.com/Kurtis-H/supply-chain-lab) | SBOMs, keyless-signed images and SLSA provenance, with a deploy gate proven in CI to reject tampered images, and a malicious-dependency demo showing which defenses really stop it |
 | [security-practice-lab](https://github.com/Kurtis-H/security-practice-lab) | Automated OWASP Juice Shop attacks proven by the shop's own scoreboard, Atheris fuzzing that finds bugs a passing test suite missed, and a test runner built from scratch and checked with mutation testing |
 | [vuln-shop](https://github.com/Kurtis-H/vuln-shop) | Intentionally vulnerable shop: every hole has a test proving it exists and a test proving the fix works |
-| [scan-triage-bot](https://github.com/Kurtis-H/scan-triage-bot) | Merges ZAP, Trivy and SARIF reports into one ranked, deduplicated list with explainable scores |
+| [scan-triage-bot](https://github.com/Kurtis-H/scan-triage-bot) | Merges ZAP, Trivy and SARIF reports into one ranked, deduplicated list with explainable scores. [Released 1.0.0](https://github.com/Kurtis-H/scan-triage-bot/releases/tag/v1.0.0) |
 
 ### AI for QA
 
 | Project | What it is |
 |---|---|
 | [qa-agent-skills](https://github.com/Kurtis-H/qa-agent-skills) | QA know-how packaged as skills for AI coding agents, plus a harness that measures whether each skill actually helps |
-| [testgen-agent](https://github.com/Kurtis-H/testgen-agent) | Agent that writes API tests from an OpenAPI spec and must prove each test before it's kept |
+| [testgen-agent](https://github.com/Kurtis-H/testgen-agent) | Agent that writes API tests from an OpenAPI spec and must prove each test before it's kept, plus an analyst, designer and reviewer team that goes from a user story to tests with a traceability matrix |
 | [agent-guardrails-lab](https://github.com/Kurtis-H/agent-guardrails-lab) | Guardrails for a tool-using AI agent, proven against a worst-case agent that obeys every prompt injection: 11 attacks blocked, real tasks still done, 19 of 19 weakened rules caught |
 | [llm-arena](https://github.com/Kurtis-H/llm-arena) | Tests AI with AI: attacker, target and judge models, plus a check on whether the judge can be trusted |
 | [bug-report-enhancer](https://github.com/Kurtis-H/bug-report-enhancer) | Turns vague bug reports into actionable ones, with secret redaction and a check for details the AI made up |
