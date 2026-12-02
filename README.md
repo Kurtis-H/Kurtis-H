@@ -30,6 +30,10 @@ A small ticketing product built end to end, so each kind of testing has somethin
   - WireMock injects the faults a real API won't (a 503, a slow response, a broken body) in front of the web app. Every suite is proven to fail when a data leak is planted. Found a real bug: a double click on Buy placed two orders, fixed in booking-web.
 - **[load-tool-showdown](https://github.com/Kurtis-H/load-tool-showdown)**: One load scenario in k6, Gatling, JMeter and Locust against the same API.
   - Shows how the arrival pattern changed the result 15 times over, how closed-model tools hide a 3-second stall (coordinated omission), and a capacity plan measured on every CI run.
+- **[venue-service](https://github.com/Kurtis-H/venue-service)**: The Java stack: a Spring Boot 4 venue service.
+  - JUnit 5 unit tests, REST Assured API tests against real Postgres in Testcontainers, and a Selenium WebDriver + TestNG suite for its admin page. Optimistic locking over HTTP (ETag and If-Match) stops lost updates. Five planted bugs (a lost update, stored XSS, an off-by-one), each proven caught by exactly its own tests.
+- **[order-events](https://github.com/Kurtis-H/order-events)**: Event-driven testing on Kafka.
+  - Order events with a JSON Schema contract checked from both ends, idempotent processing, retries and a dead-letter topic, tested against real Kafka and Postgres in Testcontainers. Four planted bugs (a redelivery counted twice, a renamed field, failures silently dropped), each proven caught.
 - **[resilience-lab](https://github.com/Kurtis-H/resilience-lab)**: Fault injection with Toxiproxy.
   - The database goes down, slows, drops connections or stays locked, and the API goes silent. Each finding is an experiment; orders are checked to stay all or nothing. 4 findings, all fixed and retested.
 
@@ -48,6 +52,7 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 - **[supply-chain-lab](https://github.com/Kurtis-H/supply-chain-lab)**: SBOMs, keyless-signed images and SLSA provenance, with a deploy gate proven in CI to reject tampered images, a malicious-dependency demo showing which defenses really stop it, and Kubernetes manifests checked by Rego policy, kube-score and an admission policy on a kind cluster that must refuse four unsafe deploys.
 - **[security-practice-lab](https://github.com/Kurtis-H/security-practice-lab)**: Automated OWASP Juice Shop attacks proven by the shop's own scoreboard, Atheris fuzzing that finds bugs a passing test suite missed, a test runner built from scratch and checked with mutation testing, custom Semgrep rules for the bug classes the pentests found, each with its own tests, run against the other repos in CI, and Nuclei templates for vuln-shop's holes, each proven to find its bug on the vulnerable build and nothing on the fixed one.
+- **[keycloak-token-lab](https://github.com/Kurtis-H/keycloak-token-lab)**: OAuth 2.0 / OIDC with Keycloak: an API that trusts only the right tokens, tested against a real Keycloak with forged, edited, unsigned, algorithm-confusion, wrong-audience, other-realm and expired tokens, and five `redirect_uri` tricks. Five planted bugs, including a wildcard redirect in the realm config, each proven caught.
 - **[vuln-shop](https://github.com/Kurtis-H/vuln-shop)**: Intentionally vulnerable shop: every hole has a test proving it exists and a test proving the fix works.
 - **[scan-triage-bot](https://github.com/Kurtis-H/scan-triage-bot)**: Merges ZAP, Trivy and SARIF reports into one ranked, deduplicated list with explainable scores. [Latest release: 1.0.1](https://github.com/Kurtis-H/scan-triage-bot/releases/tag/v1.0.1)
 
@@ -61,6 +66,6 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 ### Toolbox
 
-**Testing:** Playwright · Cypress · Appium · Maestro · pytest · Vitest · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
+**Testing:** Playwright · Cypress · Selenium WebDriver · Appium · Maestro · pytest · JUnit 5 · TestNG · REST Assured · Testcontainers · Vitest · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
 **Languages:** TypeScript/JavaScript · Python · Go · Dart · Java  
-**Platform:** GitHub Actions · Docker · Postgres · Prometheus · Grafana · Android emulator CI
+**Platform:** GitHub Actions · Docker · Postgres · Kafka · Keycloak · Spring Boot · Prometheus · Grafana · Android emulator CI
