@@ -2,7 +2,7 @@
 
 I build test automation and the systems around it: frameworks, CI pipelines, load and security testing, and AI agents that do QA work. I care about tests that catch real bugs, so most projects here **prove** their tests work by planting bugs and showing they get caught.
 
-Every repo has CI on GitHub Actions, a protected `main`, required checks, and pull requests reviewed with my own [PR review skill](https://github.com/Kurtis-H/qa-agent-skills/blob/main/skills/pr-review/SKILL.md).
+Every repo has CI on GitHub Actions and pull requests reviewed with my own [PR review skill](https://github.com/Kurtis-H/qa-agent-skills/blob/main/skills/pr-review/SKILL.md), and changes merge only with every check green.
 
 **[Quality dashboard](https://kurtis-h.github.io/quality-dashboard/):** CI status for every repo and every assessment finding on one page, rebuilt daily and checked against its sources before it's published ([source](https://github.com/Kurtis-H/quality-dashboard)).
 
@@ -10,8 +10,8 @@ Every repo has CI on GitHub Actions, a protected `main`, required checks, and pu
 
 A small ticketing product built end to end, so each kind of testing has something real to test.
 
-- **[api-performance-lab](https://github.com/Kurtis-H/api-performance-lab)**: Python / FastAPI / Postgres API: email and password sign-in, seats, holds, a shop with promo codes, cancellations, a support console, email receipts, feature flags, card checkout (a fake processor that takes test cards only) and a support chatbot whose guardrails are in code, with 15 switchable problems (N+1, races, a mail outage, a flag only hidden in the UI, a sign-in that reveals who has an account).
-  - [How I'd test a login](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/testing-login.md), every case linked to its test; k6 load, soak, spike and stress tests over all 17 endpoints with a query-count regression gate, sign-in under a brute-force attack, and card checkout while a stolen card list is tried; OpenTelemetry tracing into Jaeger; Schemathesis contract fuzzing; verifies both apps' Pact contracts; Postman; Grafana; an eval set that attacks the chatbot through a model that obeys every instruction; [model-based tests](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/model-based-testing.md) that play random buyers against a model of the rules; [test impact analysis](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/test-impact.md) that runs only the tests a change can affect and still caught 15 of 15 planted bugs in 91% less time. CI proves every problem's test catches it.
+- **[api-performance-lab](https://github.com/Kurtis-H/api-performance-lab)**: Python / FastAPI / Postgres API: email and password sign-in, seats, holds, a shop with promo codes, cancellations, a support console, email receipts, feature flags, card checkout (a fake processor that takes test cards only) and a support chatbot whose guardrails are in code, with 16 switchable problems (N+1, races, a mail outage, a flag only hidden in the UI, a sign-in that reveals who has an account, migrations that lock tables on every restart).
+  - [How I'd test a login](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/testing-login.md), every case linked to its test; k6 load, soak, spike and stress tests over all 17 endpoints with a query-count regression gate, sign-in under a brute-force attack, and card checkout while a stolen card list is tried; OpenTelemetry tracing into Jaeger; Schemathesis contract fuzzing; verifies both apps' Pact contracts; Postman; Grafana; an eval set that attacks the chatbot through a model that obeys every instruction; [model-based tests](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/model-based-testing.md) that play random buyers against a model of the rules; [test impact analysis](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/test-impact.md) that runs only the tests a change can affect and still caught 15 of 15 planted bugs in 91% less time; a [query-plan gate](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/query-plans.md) that fails CI on a sequential scan of a large table (it found one in the event list); [zero-downtime migrations](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/zero-downtime.md), linted with squawk and proven by running the previous release against the new schema. CI proves every problem's test catches it.
 - **[booking-web](https://github.com/Kurtis-H/booking-web)**: React + TypeScript front end with sign-in and sign-up, card checkout, a help chat, and a [clickable demo](https://kurtis-h.github.io/booking-web/).
   - Vitest and MSW component tests, Playwright e2e against the real API on desktop and mobile, visual regression of every screen, axe and keyboard accessibility checks, Lighthouse performance budgets, a Pact consumer contract.
 - **[booking-mobile](https://github.com/Kurtis-H/booking-mobile)**: Flutter (Android) app with the same booking features, sign-in and card checkout included.
@@ -23,11 +23,20 @@ A small ticketing product built end to end, so each kind of testing has somethin
 - **[framework-showdown](https://github.com/Kurtis-H/framework-showdown)**: Playwright vs Cypress vs Appium vs Maestro.
   - One test plan in four frameworks, measured over 10 CI runs each for setup time, speed, flakiness and code size.
 - **[booking-pentest](https://github.com/Kurtis-H/booking-pentest)**: Penetration test of the API and web app, in five rounds as features were added (the latest: card checkout).
-  - A professional report (CVSS 3.1, OWASP API Top 10) where every finding is a test that runs in CI. 15 findings, 10 fixed and retested, 5 accepted with reasons. Round 4 found that the brute-force lock let anyone lock an owner out of their account; round 5 found addresses that took Unicode's hidden line breaks. Both fixed the same day.
+  - A professional report (CVSS 3.1, OWASP API Top 10) where every finding is a test that runs in CI, and a STRIDE threat model as code: 29 threats, each linked to the test that covers it, with 3 named gaps. 15 findings, 10 fixed and retested, 5 accepted with reasons. Round 4 found that the brute-force lock let anyone lock an owner out of their account; round 5 found addresses that took Unicode's hidden line breaks. Both fixed the same day.
 - **[mobile-security-lab](https://github.com/Kurtis-H/mobile-security-lab)**: Security assessment of the Android app (OWASP MASVS).
   - The release APK is built and scanned with MobSF in CI, and every scanner item must be triaged. Found an issue MobSF can't see in Flutter apps; 4 of 5 findings fixed and retested.
+- **[booking-bdd](https://github.com/Kurtis-H/booking-bdd)**: The platform's rules as plain-English Gherkin (Cucumber), with the same scenarios in Robot Framework and Karate.
+  - WireMock injects the faults a real API won't (a 503, a slow response, a broken body) in front of the web app. Every suite is proven to fail when a data leak is planted. Found a real bug: a double click on Buy placed two orders, fixed in booking-web.
+- **[load-tool-showdown](https://github.com/Kurtis-H/load-tool-showdown)**: One load scenario in k6, Gatling, JMeter and Locust against the same API.
+  - Shows how the arrival pattern changed the result 15 times over, how closed-model tools hide a 3-second stall (coordinated omission), and a capacity plan measured on every CI run.
 - **[resilience-lab](https://github.com/Kurtis-H/resilience-lab)**: Fault injection with Toxiproxy.
   - The database goes down, slows, drops connections or stays locked, and the API goes silent. Each finding is an experiment; orders are checked to stay all or nothing. 4 findings, all fixed and retested.
+
+### Video QA
+
+- **[video-qa-lab](https://github.com/Kurtis-H/video-qa-lab)**: HLS streaming tested end to end, built with ffmpeg.
+  - Playwright player tests for startup time, bitrate switching on a slow link, seeking, captions and retry, with QoE metrics (rebuffer ratio, time to first frame); a quality gate (VMAF, SSIM, black and frozen frames, audio/video sync, keyframe-aligned segments) where every planted defect is proven caught; a resumable upload and transcode pipeline tested with corrupt and malicious files; a k6 test of many viewers. Found that ffmpeg understated each rendition's bitrate in the playlist, and that a truncated upload was published as a shorter video.
 
 ### Test frameworks and tooling
 
@@ -38,7 +47,7 @@ A small ticketing product built end to end, so each kind of testing has somethin
 ### Security testing
 
 - **[supply-chain-lab](https://github.com/Kurtis-H/supply-chain-lab)**: SBOMs, keyless-signed images and SLSA provenance, with a deploy gate proven in CI to reject tampered images, a malicious-dependency demo showing which defenses really stop it, and Kubernetes manifests checked by Rego policy, kube-score and an admission policy on a kind cluster that must refuse four unsafe deploys.
-- **[security-practice-lab](https://github.com/Kurtis-H/security-practice-lab)**: Automated OWASP Juice Shop attacks proven by the shop's own scoreboard, Atheris fuzzing that finds bugs a passing test suite missed, a test runner built from scratch and checked with mutation testing, and custom Semgrep rules for the bug classes the pentests found, each with its own tests, run against the other repos in CI.
+- **[security-practice-lab](https://github.com/Kurtis-H/security-practice-lab)**: Automated OWASP Juice Shop attacks proven by the shop's own scoreboard, Atheris fuzzing that finds bugs a passing test suite missed, a test runner built from scratch and checked with mutation testing, custom Semgrep rules for the bug classes the pentests found, each with its own tests, run against the other repos in CI, and Nuclei templates for vuln-shop's holes, each proven to find its bug on the vulnerable build and nothing on the fixed one.
 - **[vuln-shop](https://github.com/Kurtis-H/vuln-shop)**: Intentionally vulnerable shop: every hole has a test proving it exists and a test proving the fix works.
 - **[scan-triage-bot](https://github.com/Kurtis-H/scan-triage-bot)**: Merges ZAP, Trivy and SARIF reports into one ranked, deduplicated list with explainable scores. [Latest release: 1.0.1](https://github.com/Kurtis-H/scan-triage-bot/releases/tag/v1.0.1)
 
@@ -52,6 +61,6 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 ### Toolbox
 
-**Testing:** Playwright · Cypress · Appium · Maestro · pytest · Vitest · Flutter test · k6 · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · MobSF · Trivy · Semgrep · Sigstore/cosign · Syft · Grype  
-**Languages:** TypeScript/JavaScript · Python · Go · Dart  
+**Testing:** Playwright · Cypress · Appium · Maestro · pytest · Vitest · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
+**Languages:** TypeScript/JavaScript · Python · Go · Dart · Java  
 **Platform:** GitHub Actions · Docker · Postgres · Prometheus · Grafana · Android emulator CI
