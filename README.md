@@ -16,6 +16,8 @@ A small ticketing product built end to end, so each kind of testing has somethin
   - Vitest and MSW component tests, Playwright e2e against the real API on desktop and mobile, visual regression of every screen, axe and keyboard accessibility checks, Lighthouse performance budgets, a Pact consumer contract.
 - **[booking-mobile](https://github.com/Kurtis-H/booking-mobile)**: Flutter (Android) app with the same booking features, sign-in and card checkout included.
   - Unit, widget, golden and accessibility tests; integration tests and Maestro flows on an Android emulator in CI against the real API; a Pact consumer contract.
+- **[booking-rn](https://github.com/Kurtis-H/booking-rn)**: The same app in React Native (Expo, TypeScript).
+  - Jest and React Native Testing Library for the rules and screens, with four planted bugs each proven caught; Appium (UiAutomator2) with WebdriverIO running the release APK on an Android emulator in CI against the real API, finding elements by the labels a screen reader announces; cold-start time measured every run.
 - **[platform-probe](https://github.com/Kurtis-H/platform-probe)**: Go synthetic monitor, standard library only.
   - Concurrent checks, a purchase journey that also checks access control, Prometheus metrics, fuzzing, race detector.
 - **[locator-lens](https://github.com/Kurtis-H/locator-lens)**: Chrome extension (Manifest V3).
@@ -66,6 +68,6 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 ### Toolbox
 
-**Testing:** Playwright · Cypress · Selenium WebDriver · Appium · Maestro · pytest · JUnit 5 · TestNG · REST Assured · Testcontainers · Vitest · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
+**Testing:** Playwright · Cypress · Selenium WebDriver · Appium · WebdriverIO · Maestro · pytest · JUnit 5 · TestNG · REST Assured · Testcontainers · Vitest · React Native Testing Library · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
 **Languages:** TypeScript/JavaScript · Python · Go · Dart · Java  
 **Platform:** GitHub Actions · Docker · Postgres · Kafka · Keycloak · Spring Boot · Prometheus · Grafana · Android emulator CI
