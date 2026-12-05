@@ -41,6 +41,8 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 ### Video QA
 
+- **[film-room-dotnet](https://github.com/Kurtis-H/film-room-dotnet)**: a C# film room for sports teams (games, clips, tags, playlists), tested at every layer.
+  - ASP.NET Core API on .NET 10 with xUnit and Shouldly unit tests, API tests against real Postgres (Testcontainers), Playwright for .NET UI and API tests against the running service, Pact for the mobile app's contract, and a k6 smoke test; 9 planted bugs, each proven caught by exactly its own tests. Highlight reels are cut frame-exact with ffmpeg and checked frame by frame and beep by beep from a numbered test video; Playwright reads the frame off the player's pixels to check seeking. Also an eval gate for automatic play tagging (per-tag precision, recall and timing) and agent skills for exploratory testing, trace triage and test review, each backed by a tool CI proves. Building it found two holes in its own bug gate: a pipe that hid failures, and test results overwriting each other.
 - **[video-qa-lab](https://github.com/Kurtis-H/video-qa-lab)**: HLS streaming tested end to end, built with ffmpeg.
   - Playwright player tests for startup time, bitrate switching on a slow link, seeking, captions and retry, with QoE metrics (rebuffer ratio, time to first frame); a quality gate (VMAF, SSIM, black and frozen frames, audio/video sync, keyframe-aligned segments) where every planted defect is proven caught; a resumable upload and transcode pipeline tested with corrupt and malicious files; a k6 test of many viewers. Found that ffmpeg understated each rendition's bitrate in the playlist, and that a truncated upload was published as a shorter video.
 
@@ -68,6 +70,6 @@ A small ticketing product built end to end, so each kind of testing has somethin
 
 ### Toolbox
 
-**Testing:** Playwright · Cypress · Selenium WebDriver · Appium · WebdriverIO · Detox · Maestro · pytest · JUnit 5 · TestNG · REST Assured · Testcontainers · Vitest · React Native Testing Library · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
-**Languages:** TypeScript/JavaScript · Python · Go · Dart · Java  
-**Platform:** GitHub Actions · Docker · Postgres · Kafka · Keycloak · Spring Boot · Prometheus · Grafana · Android emulator CI
+**Testing:** Playwright · Cypress · Selenium WebDriver · Appium · WebdriverIO · Detox · Maestro · pytest · xUnit.net · JUnit 5 · TestNG · REST Assured · Testcontainers · Vitest · React Native Testing Library · Flutter test · Cucumber · Robot Framework · Karate · WireMock · k6 · Gatling · JMeter · Locust · Schemathesis · Pact · Postman/Newman · axe · Toxiproxy · OWASP ZAP · Nuclei · MobSF · Trivy · Semgrep · squawk · Sigstore/cosign · Syft · Grype · ffmpeg/VMAF  
+**Languages:** TypeScript/JavaScript · Python · C# · Go · Dart · Java  
+**Platform:** GitHub Actions · Docker · .NET and ASP.NET Core · Postgres · Kafka · Keycloak · Spring Boot · Prometheus · Grafana · Android emulator CI
