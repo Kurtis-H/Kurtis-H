@@ -6,6 +6,14 @@ Every repo has CI on GitHub Actions, a protected `main`, required checks, and pu
 
 **[Quality dashboard](https://kurtis-h.github.io/quality-dashboard/):** CI status for every repo and every assessment finding on one page, rebuilt daily and checked against its sources before it's published ([source](https://github.com/Kurtis-H/quality-dashboard)).
 
+### Case studies
+
+Short write-ups of a problem, how I proved it, and what changed:
+
+- [A load test found a lost update the API tests had passed](case-studies/load-test-found-a-lost-update.md): optimistic locking that held in every API test, until k6 repeated the values (venue-service).
+- [Proving an outbox survives a crash](case-studies/proving-an-outbox-survives-a-crash.md): a crash at the exact moments a dual write fails, then load showed the relay couldn't keep up (order-events).
+- [When the fakes disagree with the API](case-studies/when-the-fakes-disagree-with-the-api.md): one set of pricing cases run against the API and both apps' fake backends. The mobile fake got 6 of 13 wrong.
+
 ### The booking platform: one product, tested at every layer
 
 A small ticketing product built end to end, so each kind of testing has something real to test.
@@ -13,6 +21,9 @@ A small ticketing product built end to end, so each kind of testing has somethin
 - **[api-performance-lab](https://github.com/Kurtis-H/api-performance-lab)**: Python / FastAPI / Postgres API: email and password sign-in, seats, holds, a shop with promo codes, cancellations, a support console, email receipts, feature flags, card checkout (a fake processor that takes test cards only) and a support chatbot whose guardrails are in code, with 16 switchable problems (N+1, races, a mail outage, a flag only hidden in the UI, a sign-in that reveals who has an account, migrations that lock tables on every restart).
   - [How I'd test a login](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/testing-login.md), every case linked to its test; k6 load, soak, spike and stress tests over all 17 endpoints with a query-count regression gate, sign-in under a brute-force attack, and card checkout while a stolen card list is tried; OpenTelemetry tracing into Jaeger; Schemathesis contract fuzzing; verifies both apps' Pact contracts; Postman; Grafana; an eval set that attacks the chatbot through a model that obeys every instruction; [model-based tests](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/model-based-testing.md) that play random buyers against a model of the rules; [test impact analysis](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/test-impact.md) that runs only the tests a change can affect and still caught 15 of 15 planted bugs in 91% less time; a [query-plan gate](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/query-plans.md) that fails CI on a sequential scan of a large table (it found one in the event list); [zero-downtime migrations](https://github.com/Kurtis-H/api-performance-lab/blob/main/docs/zero-downtime.md), linted with squawk and proven by running the previous release against the new schema. CI proves every problem's test catches it. Shared promo-pricing cases keep both apps' fake backends pricing exactly like the API (the mobile fake was wrong on 6 of 13).
 - **[booking-web](https://github.com/Kurtis-H/booking-web)**: React + TypeScript front end with sign-in and sign-up, card checkout, a help chat, and a [clickable demo](https://kurtis-h.github.io/booking-web/).
+
+  <img src="assets/booking-demo.gif" width="640" alt="The booking demo: signing in, picking two seats and parking, applying the WELCOME10 code, paying with a test card, and the order confirmation">
+
   - Vitest and MSW component tests, Playwright e2e against the real API on desktop and mobile, visual regression of every screen, axe and keyboard accessibility checks, Lighthouse performance budgets, a Pact consumer contract.
 - **[booking-mobile](https://github.com/Kurtis-H/booking-mobile)**: Flutter (Android) app with the same booking features, sign-in and card checkout included.
   - Unit, widget, golden and accessibility tests; integration tests and Maestro flows on an Android emulator in CI against the real API; a Pact consumer contract.
@@ -33,9 +44,9 @@ A small ticketing product built end to end, so each kind of testing has somethin
 - **[load-tool-showdown](https://github.com/Kurtis-H/load-tool-showdown)**: One load scenario in k6, Gatling, JMeter and Locust against the same API.
   - Shows how the arrival pattern changed the result 15 times over, how closed-model tools hide a 3-second stall (coordinated omission), and a capacity plan measured on every CI run.
 - **[venue-service](https://github.com/Kurtis-H/venue-service)**: The Java stack: a Spring Boot 4 venue service.
-  - JUnit 5 unit tests, REST Assured API tests against real Postgres in Testcontainers, and a Selenium WebDriver + TestNG suite for its admin page. Optimistic locking over HTTP (ETag and If-Match) stops lost updates. Five planted bugs (a lost update, stored XSS, an off-by-one), each proven caught by exactly its own tests.
+  - JUnit 5 unit tests, REST Assured API tests against real Postgres in Testcontainers, and a Selenium WebDriver + TestNG suite for its admin page. Optimistic locking over HTTP (ETag and If-Match) stops lost updates. Five planted bugs (a lost update, stored XSS, an off-by-one), each proven caught by exactly its own tests. A k6 load test with ten simultaneous edits per venue found a real lost update the API tests had passed; fixed with a conditional update ([case study](case-studies/load-test-found-a-lost-update.md)).
 - **[order-events](https://github.com/Kurtis-H/order-events)**: Event-driven testing on Kafka.
-  - Order events with a JSON Schema contract checked from both ends, idempotent processing, retries and a dead-letter topic, tested against real Kafka and Postgres in Testcontainers. Four planted bugs (a redelivery counted twice, a renamed field, failures silently dropped), each proven caught.
+  - Order events with a JSON Schema contract checked from both ends, idempotent processing, retries and a dead-letter topic, tested against real Kafka and Postgres in Testcontainers. A transactional outbox, with tests that crash at the moments a dual write fails, and a k6 test proving 1,500 orders arrive exactly once ([case study](case-studies/proving-an-outbox-survives-a-crash.md)). Five planted bugs (a redelivery counted twice, a renamed field, failures silently dropped, a dual write), each proven caught.
 - **[resilience-lab](https://github.com/Kurtis-H/resilience-lab)**: Fault injection with Toxiproxy.
   - The database goes down, slows, drops connections or stays locked, and the API goes silent. Each finding is an experiment; orders are checked to stay all or nothing. 4 findings, all fixed and retested.
 
