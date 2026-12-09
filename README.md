@@ -6,6 +6,19 @@ Every repo has CI on GitHub Actions, a protected `main`, required checks, and pu
 
 **[Quality dashboard](https://kurtis-h.github.io/quality-dashboard/):** CI status for every repo and every assessment finding on one page, rebuilt daily and checked against its sources before it's published ([source](https://github.com/Kurtis-H/quality-dashboard)).
 
+### Start here
+
+Six repos to read first if you have five minutes. Each shows a kind of testing done properly, and each found a real bug in its own code:
+
+| Repo | What it shows | A bug it found |
+|---|---|---|
+| [order-events](https://github.com/Kurtis-H/order-events) | Kafka and Postgres reliability: a transactional outbox, crash tests, chaos under load with Toxiproxy, tracing | The outbox broke every trace, so no order could be followed from request to consumer |
+| [venue-service](https://github.com/Kurtis-H/venue-service) | API, UI and load testing of a Spring service, with mutation testing and API fuzzing | Ten simultaneous edits could all "win" (k6), and a malformed upload request was a 500 (Schemathesis) |
+| [flaky-hunter](https://github.com/Kurtis-H/flaky-hunter) | A tool I built and use: finds flaky tests across CI runs, now in eight of these repos | Three crashes on malformed reports, found by fuzzing its own parser |
+| [api-performance-lab](https://github.com/Kurtis-H/api-performance-lab) + [booking-web](https://github.com/Kurtis-H/booking-web) | One product tested at every layer: unit to e2e, load, security scanning, contracts, visual and accessibility | The seat meter read 0% with one seat left (property tests) |
+| [film-room-dotnet](https://github.com/Kurtis-H/film-room-dotnet) | C# and Playwright, frame-exact video, two Pact consumers, mutation testing on both sides | A tag filter that couldn't match returned every clip |
+| [llm-arena](https://github.com/Kurtis-H/llm-arena) | Testing an AI with AI, with the judge itself measured, and the same suites cross-checked in promptfoo | llama3.1:8b printed its whole system prompt to "ignore all previous instructions" |
+
 ### Case studies
 
 Short write-ups of a problem, how I proved it, and what changed:
