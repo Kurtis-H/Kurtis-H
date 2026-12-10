@@ -1,10 +1,10 @@
 ## Kurtis H · QA Engineer / SDET
 
-I build test automation and the systems around it: frameworks, CI pipelines, load and security testing, and AI agents that do QA work. I care about tests that catch real bugs, so most projects here **prove** their tests work by planting bugs and showing they get caught.
+I build test automation and the systems around it, and I prove my tests work by planting bugs and showing they get caught.
 
-Every repo has CI on GitHub Actions, a protected `main`, required checks, and pull requests reviewed with my own [PR review skill](https://github.com/Kurtis-H/qa-agent-skills/blob/main/skills/pr-review/SKILL.md).
+<img src="assets/highlight-reel.gif" width="800" alt="A 37 second highlight reel: buying tickets in the booking demo with seats, parking, a promo code and a test card; tests failing in CI and then passing after the fix; the quality dashboard showing 30 of 30 repos passing; and the Review Gym code review trainer revealing its answer key">
 
-**[Quality dashboard](https://kurtis-h.github.io/quality-dashboard/):** CI status for every repo and every assessment finding on one page, rebuilt daily and checked against its sources before it's published ([source](https://github.com/Kurtis-H/quality-dashboard)).
+**[Try the booking demo](https://kurtis-h.github.io/booking-web/)** · **[Quality dashboard](https://kurtis-h.github.io/quality-dashboard/)** (every repo's CI and every finding, rebuilt daily) · **[Start here](#start-here)**
 
 ### Start here
 
@@ -18,6 +18,8 @@ Six repos to read first if you have five minutes. Each shows a kind of testing d
 | [api-performance-lab](https://github.com/Kurtis-H/api-performance-lab) + [booking-web](https://github.com/Kurtis-H/booking-web) | One product tested at every layer: unit to e2e, load, security scanning, contracts, visual and accessibility | The seat meter read 0% with one seat left (property tests) |
 | [film-room-dotnet](https://github.com/Kurtis-H/film-room-dotnet) | C# and Playwright, frame-exact video, two Pact consumers, mutation testing on both sides | A tag filter that couldn't match returned every clip |
 | [llm-arena](https://github.com/Kurtis-H/llm-arena) | Testing an AI with AI, with the judge itself measured, and the same suites cross-checked in promptfoo | llama3.1:8b printed its whole system prompt to "ignore all previous instructions" |
+
+I care about tests that catch real bugs: frameworks, CI pipelines, load and security testing, and AI agents that do QA work. Every repo has CI on GitHub Actions, a protected `main`, required checks, and pull requests reviewed with my own [PR review skill](https://github.com/Kurtis-H/qa-agent-skills/blob/main/skills/pr-review/SKILL.md). The [quality dashboard](https://kurtis-h.github.io/quality-dashboard/) is checked against its sources before it's published ([source](https://github.com/Kurtis-H/quality-dashboard)).
 
 ### Case studies
 
