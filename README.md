@@ -41,6 +41,7 @@ A small ticketing product built end to end, so each kind of testing has somethin
   <img src="assets/booking-demo.gif" width="640" alt="The booking demo: signing in, picking two seats and parking, applying the WELCOME10 code, paying with a test card, and the order confirmation">
 
   - Vitest and MSW component tests, Playwright e2e against the real API on desktop and mobile, visual regression of every screen, axe and keyboard accessibility checks, Lighthouse performance budgets, a Pact consumer contract.
+  - Trying the demo by hand found five bugs the suites had missed, one of them reported by a friend: card fields that never said what was wrong, a cancelled order still saying "Thanks! Your order is confirmed.", two pages that scrolled sideways at 320 px once signed in, and dead-end not-found pages. [Each fix went in test first](https://github.com/Kurtis-H/booking-web#found-by-trying-the-demo), and the reflow test now covers signed-in pages.
 - **[booking-mobile](https://github.com/Kurtis-H/booking-mobile)**: Flutter (Android) app with the same booking features, sign-in and card checkout included.
   - Unit, widget, golden and accessibility tests; integration tests and Maestro flows on an Android emulator in CI against the real API; a Pact consumer contract.
 - **[booking-rn](https://github.com/Kurtis-H/booking-rn)**: The same app in React Native (Expo, TypeScript).
